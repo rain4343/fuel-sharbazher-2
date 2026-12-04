@@ -1,0 +1,9 @@
+{
+  "name": "sharbazher-fuel",
+  "version": "2.0.0",
+  "private": true,
+  "description": "سیستەمی دابەشکردنی سوتەمەنی",
+  "dependencies": {
+    "pg": "^8.13.1"
+  }
+}
