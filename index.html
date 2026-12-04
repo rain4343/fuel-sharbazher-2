@@ -533,7 +533,6 @@ const SEED_LINKS = {"s210002": "p57", "s210007": "p88", "s210008": "p47", "s2100
         <div><h3>سیستەمی سوتەمەنی</h3><p>${new Date().toLocaleDateString("en-GB", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}</p></div>
         <div class="banner-kpi"><b>${fmt(s.schoolCount - s.withFuel)}</b><span>قوتابخانە بێ زانیاری سوتەمەن</span></div>
       </div>
-      ${chartCard}
       <div class="two">
         <div class="card"><h3 class="rp-h">بەپێی زۆن</h3>
           ${zones.length ? `<div class="table-wrap"><table class="pr-t"><thead><tr><th>زۆن</th><th>قوتابخانە</th><th>هۆبە</th><th>پێویست (لیتر)</th><th>ماوە (لیتر)</th></tr></thead><tbody>${zoneRows}</tbody></table></div>` : empty("زۆن دروست نەکراوە")}
@@ -1648,7 +1647,8 @@ const SEED_LINKS = {"s210002": "p57", "s210007": "p88", "s210008": "p47", "s2100
     const headers = { "Content-Type": "application/json" };
     if (authToken) headers.Authorization = "Bearer " + authToken;
     const res = await fetch("/api/" + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
-    let data = {}; try { data = await res.json(); } catch {}
+    let data = {}; try { data = await res.json(); } catch { data = { error: "HTTP " + res.status + " — سێرڤەر وەڵامی JSON نەداوە" }; }
+    if (!res.ok && !data.error) data.error = "HTTP " + res.status;
     return { ok: res.ok, status: res.status, ...data };
   }
   function pushState() {
